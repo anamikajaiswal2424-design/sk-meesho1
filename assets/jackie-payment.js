@@ -27,9 +27,18 @@
     return JSON.stringify({ items, phone: String(customer.mobile || customer.phone || '') });
   }
 
+  let chosenMethod = 'phonepe';
+  document.addEventListener('click', (event) => {
+    const rowText = (event.target.textContent || '').trim().toLowerCase();
+    if (rowText === 'paytm') chosenMethod = 'paytm';
+    else if (rowText === 'phonepe') chosenMethod = 'phonepe';
+    else if (rowText.includes('scan qr')) chosenMethod = 'qr';
+    else if (rowText === 'g pay' || rowText === 'bhim upi' || rowText === 'whatsapp pay') chosenMethod = 'upi';
+  }, true);
+
   function selectedMethod() {
     const selected = document.querySelector('.pm-method-selected, .pm-method-row.pm-selected');
-    const text = (selected ? selected.textContent : '').toLowerCase();
+    const text = (selected ? selected.textContent : chosenMethod).toLowerCase();
     if (text.includes('paytm')) return 'paytm';
     if (text.includes('qr')) return 'qr';
     if (text.includes('gpay') || text.includes('google') || text.includes('upi')) return 'upi';
@@ -174,8 +183,15 @@
     }
   }
 
+  // Bundle address form calls window.startCashfreeCheckout; route it here.
+  window.startCashfreeCheckout = pay;
+
   document.addEventListener('click', (event) => {
-    const button = event.target.closest('.pm-pay-btn');
+    let button = event.target.closest('.pm-pay-btn');
+    if (!button) {
+      const el = event.target.closest('button');
+      if (el && el.textContent.trim() === 'PayNow') button = el;
+    }
     if (!button) return;
     event.preventDefault();
     event.stopImmediatePropagation();
