@@ -132,10 +132,7 @@
           clearInterval(polling);
           polling = null;
           clearPending();
-          window.location.assign(
-            '/success.html?amount=' + encodeURIComponent(result.amount || payment.amount) +
-            '&event_id=' + encodeURIComponent(result.eventId || payment.txnid)
-          );
+          window.location.assign('/success.html');
           return;
         }
         if (result.code === 'ORDER_EXPIRED') {
