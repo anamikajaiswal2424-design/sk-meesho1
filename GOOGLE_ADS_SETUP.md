@@ -12,7 +12,7 @@ Production environment variables:
 - `GOOGLE_ADS_CONVERSION_ACTION_ID=7955728045`
 - `GOOGLE_ADS_SERVICE_ACCOUNT_JSON` (secret)
 
-The reporter uses the existing `CRON_SECRET` via the Authorization header. Do not change it. Only the production cron runs reporting. Ensure the store's consent and privacy disclosures cover measurement; the integration does not claim consent or upload personal contact data. EEA, UK and Switzerland checkout attribution is conservatively skipped until a consent integration is available.
+For a connection test, set `GOOGLE_ADS_VALIDATE_CONNECTION=true` while reporting is disabled, and redeploy. The cron posts a validation-only request, which Google does not ingest. Turn validation mode off before enabling real reporting. The reporter uses the existing `CRON_SECRET` via the Authorization header. Do not change it. Only the production cron runs reporting. Ensure the store's consent and privacy disclosures cover measurement; the integration does not claim consent or upload personal contact data. EEA, UK and Switzerland checkout attribution is conservatively skipped until a consent integration is available.
 
 ## Behavior
 

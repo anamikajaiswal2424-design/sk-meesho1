@@ -1,6 +1,6 @@
 const { timingSafeEqual } = require('node:crypto');
 const { mongoDb } = require('../lib/mongo');
-const { configuration } = require('../lib/googleAdsClient');
+const { configuration, validateConnection, GoogleHttpError } = require('../lib/googleAdsClient');
 const { reportGooglePurchases } = require('../lib/googleAdsPurchases');
 
 module.exports = async (req, res) => {
@@ -11,6 +11,18 @@ module.exports = async (req, res) => {
   if (!expected.length || expected.length !== supplied.length || !timingSafeEqual(expected, supplied)) return res.status(401).json({ error: 'Unauthorized' });
   if (process.env.VERCEL_ENV !== 'production') return res.status(403).json({ error: 'Production job only' });
   try {
+    if (process.env.GOOGLE_ADS_VALIDATE_CONNECTION === 'true') {
+      const config = configuration({ ...process.env, GOOGLE_ADS_ENABLED: 'true' });
+      try {
+        await validateConnection(config);
+        console.info('Google Ads connection verified (validateOnly, no conversion recorded)');
+        return res.status(200).json({ validation: 'passed', ingestion: false });
+      } catch (error) {
+        const code = error instanceof GoogleHttpError ? error.status : null;
+        console.warn('Google Ads connection validation failed', { httpStatus: code, errorType: error.name });
+        return res.status(503).json({ validation: 'failed', ingestion: false, httpStatus: code });
+      }
+    }
     const config = configuration();
     if (!config) return res.status(200).json({ skipped: true, reason: 'Google Ads reporting disabled' });
     const result = await reportGooglePurchases(await mongoDb(), config);

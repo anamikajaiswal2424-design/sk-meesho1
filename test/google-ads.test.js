@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { captureGoogleAds } = require('../lib/googleAdsAttribution');
-const { eventPayload } = require('../lib/googleAdsClient');
+const { eventPayload, validationPayload } = require('../lib/googleAdsClient');
 const { reportGooglePurchases } = require('../lib/googleAdsPurchases');
 
 const config = { customerId: '6168373552', conversionId: '7955728045' };
@@ -83,4 +83,13 @@ test('accepted request is polled, not resent; only successful processing is mark
   const result = await reportGooglePurchases(db, config, { submit: async () => assert.fail('unexpected second upload'), checkStatus: async (_, id) => { assert.equal(id, 'mock-request'); return { status: 'SUCCESS', reasons: [] }; } });
   assert.equal(result.processed, 1);
   assert.equal(writes[0].$set['googleAdsPurchase.state'], 'processed');
+});
+
+
+test('connection check is validation-only and cannot ingest a conversion', () => {
+  const payload = validationPayload(config, now);
+  assert.equal(payload.validateOnly, true);
+  assert.equal(payload.destinations[0].productDestinationId, config.conversionId);
+  assert.equal(payload.events[0].transactionId, 'SKMeesho-connection-check');
+  assert.equal(payload.events[0].userData, undefined);
 });
