@@ -99,7 +99,7 @@
         '<img id="skmeesho-qr-img" alt="UPI payment QR code" style="width:240px;height:240px">' +
         '<p id="skmeesho-qr-amount" style="font-weight:700;font-size:18px;margin:12px 0 2px"></p>' +
         '<p id="skmeesho-qr-note" style="color:#555;font-size:13px;margin:0 0 14px"></p>' +
-        '<p style="color:#555;font-size:13px;margin:0 0 14px">Payment ke baad ye page khud confirm kar dega. Dobara pay mat karo.</p>' +
+        '<p style="color:#555;font-size:13px;margin:0 0 14px">This page will confirm automatically after payment. Please do not pay again.</p>' +
         '<button id="skmeesho-qr-close" style="border:0;border-radius:8px;padding:11px 22px;background:#9f2089;color:#fff;font-weight:700;cursor:pointer">Close</button>' +
         '</div>';
       document.body.appendChild(overlay);
