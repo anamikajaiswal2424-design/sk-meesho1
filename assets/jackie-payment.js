@@ -198,6 +198,25 @@
     pay(button);
   }, true);
 
+
+  // Only PhonePe, Paytm and Scan QR stay visible (Jackie style).
+  function hideOtherMethods() {
+    if (location.pathname !== '/payment') return;
+    const hideLabels = ['G Pay', 'BHIM UPI', 'WhatsApp Pay'];
+    document.querySelectorAll('div, span, label').forEach((el) => {
+      if (el.children.length || !hideLabels.includes(el.textContent.trim())) return;
+      let row = el;
+      for (let i = 0; i < 5 && row.parentElement; i++) {
+        const parent = row.parentElement;
+        if (parent.querySelectorAll('*').length > 12) break;
+        if (!hideLabels.some((l) => parent.textContent.includes(l))) break;
+        if (parent.textContent.includes('PhonePe') || parent.textContent.includes('Paytm')) break;
+        row = parent;
+      }
+      row.style.display = 'none';
+    });
+  }
+
   // User returned from the payment app: resume confirmation automatically.
   function resumeIfPending() {
     if (location.pathname !== '/payment' || activePayment) return;
@@ -210,6 +229,7 @@
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) resumeIfPending();
   });
-  new MutationObserver(resumeIfPending).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(() => { hideOtherMethods(); resumeIfPending(); }).observe(document.documentElement, { childList: true, subtree: true });
+  hideOtherMethods();
   resumeIfPending();
 })();
