@@ -190,8 +190,7 @@
     }
   }
 
-  // Bundle address form calls window.startCashfreeCheckout; route it here.
-  window.startCashfreeCheckout = pay;
+  // No startCashfreeCheckout alias: address submit must open /payment page first.
 
   document.addEventListener('click', (event) => {
     let button = event.target.closest('.pm-pay-btn');
