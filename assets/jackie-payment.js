@@ -32,7 +32,14 @@
     const rowText = (event.target.textContent || '').trim().toLowerCase();
     if (rowText === 'paytm') chosenMethod = 'paytm';
     else if (rowText === 'phonepe') chosenMethod = 'phonepe';
-    else if (rowText.includes('scan qr')) chosenMethod = 'qr';
+    else if (rowText.includes('scan qr')) {
+      // Bundle's Scan QR opens a hardcoded-UPI modal; block it and open
+      // our QR (environment PAYTM_UPI_ID + amount + 5-digit note).
+      chosenMethod = 'qr';
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      pay();
+    }
     else if (rowText === 'g pay' || rowText === 'bhim upi' || rowText === 'whatsapp pay') chosenMethod = 'upi';
   }, true);
 
