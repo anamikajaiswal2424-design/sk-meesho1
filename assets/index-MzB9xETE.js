@@ -14720,7 +14720,7 @@ const vm = [
 ];
 function ym({ cartItems: f }) {
   const [, m] = wl(),
-    [S, o] = q.useState("gpay"),
+    [S, o] = q.useState("phonepe"),
     [T, D] = q.useState(!1),
     [U, Z] = q.useState(() => {
       const H = localStorage.getItem("nexshop_upi");
