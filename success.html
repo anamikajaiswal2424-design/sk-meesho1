@@ -83,20 +83,25 @@ src="https://www.facebook.com/tr?id=1101069989071290&ev=PageView&noscript=1"/>
 <script>
 // Clear Cart
 localStorage.removeItem("nexshop_cart");
+localStorage.removeItem("skmeesho_pending_payment");
 
-// Prevent duplicate Purchase event
-if (!sessionStorage.getItem("purchase_tracked")) {
-
-    fbq('track', 'Purchase', {
-        value: 499,
-        currency: 'INR',
-        content_type: 'product',
-        content_ids: ['ORDER-001'],
-        num_items: 1
-    });
-
-    sessionStorage.setItem("purchase_tracked", "true");
-}
+// Purchase with real amount + eventID = 5-digit note (server CAPI se dedup)
+(function () {
+  var params = new URLSearchParams(location.search);
+  var amount = Number(params.get("amount"));
+  var eventId = params.get("event_id") || "";
+  if (!amount || amount <= 0 || !eventId) return;
+  var guardKey = "purchase_tracked_" + eventId;
+  if (sessionStorage.getItem(guardKey)) return;
+  fbq('track', 'Purchase', {
+    value: amount,
+    currency: 'INR',
+    content_type: 'product',
+    content_ids: [eventId],
+    num_items: 1
+  }, { eventID: eventId });
+  sessionStorage.setItem(guardKey, "true");
+})();
 </script>
 
 </body>
