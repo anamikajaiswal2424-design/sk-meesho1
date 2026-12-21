@@ -9,6 +9,10 @@
     {
       "path": "/api/report-purchases",
       "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/report-google-purchases",
+      "schedule": "* * * * *"
     }
   ]
 }

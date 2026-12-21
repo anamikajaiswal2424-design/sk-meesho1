@@ -5,6 +5,8 @@ const { reservePaymentOrderId, ensurePaymentIndexes } = require('../lib/paymentD
 const { buildUpiUrl, buildQrCodeUrl, buildPaytmIntent, buildPhonepeIntent } = require('../lib/paymentLinks');
 const { recordPurchaseOrder, maybeReportPurchases, SITE } = require('../lib/metaPurchases');
 
+const { captureGoogleAds } = require('../lib/googleAdsAttribution');
+
 function sanitizeCustomer(raw) {
   const customer = {};
   if (raw && typeof raw === 'object') {
@@ -76,6 +78,7 @@ module.exports = async (req, res) => {
     const tokenHash = createHash('sha256').update(paymentToken).digest('hex');
     const now = new Date();
     const expiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+    const googleAdsPurchase = captureGoogleAds(req);
     await db.collection('store_orders').insertOne({
       txnid,
       tokenHash,
@@ -85,6 +88,7 @@ module.exports = async (req, res) => {
       cart: lines,
       address: customer,
       status: 'pending',
+      ...(googleAdsPurchase ? { googleAdsPurchase } : {}),
       createdAt: now,
       expiresAt,
       updatedAt: now,
