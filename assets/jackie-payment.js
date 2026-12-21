@@ -96,7 +96,7 @@
         '<div style="background:#fff;border-radius:14px;padding:22px;text-align:center;max-width:340px;width:100%;font-family:Arial,sans-serif">' +
         '<h3 style="margin:0 0 6px">Scan to Pay</h3>' +
         '<p style="margin:0 0 12px;color:#555;font-size:14px">Use PhonePe, Paytm or any UPI app</p>' +
-        '<img id="skmeesho-qr-img" alt="UPI payment QR code" style="width:240px;height:240px">' +
+        '<img id="skmeesho-qr-img" alt="UPI payment QR code" style="width:240px;height:240px;display:block;margin:0 auto">' +
         '<p id="skmeesho-qr-amount" style="font-weight:700;font-size:18px;margin:12px 0 2px"></p>' +
         '<p id="skmeesho-qr-note" style="color:#555;font-size:13px;margin:0 0 14px"></p>' +
         '<p style="color:#555;font-size:13px;margin:0 0 14px">This page will confirm automatically after payment. Please do not pay again.</p>' +
