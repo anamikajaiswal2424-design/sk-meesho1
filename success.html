@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Payment successful</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f6f7fb;
+    display:grid;
+    place-items:center;
+    min-height:100vh;
+    color:#172033
+}
+.card{
+    background:#fff;
+    padding:40px 28px;
+    border-radius:16px;
+    text-align:center;
+    max-width:360px;
+    box-shadow:0 10px 35px #0002
+}
+.mark{
+    font-size:52px;
+    color:#16a34a
+}
+a{
+    display:inline-block;
+    margin-top:16px;
+    background:#9f2089;
+    color:#fff;
+    padding:12px 20px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold
+}
+</style>
+
+<!-- Facebook Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{
+if(f.fbq)return;
+n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;
+n.push=n;
+n.loaded=!0;
+n.version='2.0';
+n.queue=[];
+t=b.createElement(e);
+t.async=!0;
+t.src='https://connect.facebook.net/en_US/fbevents.js';
+s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s);
+}(window, document,'script');
+
+fbq('init', '1101069989071290');
+fbq('track', 'PageView');
+</script>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1101069989071290&ev=PageView&noscript=1"/>
+</noscript>
+    
+
+</head>
+
+<body>
+
+<main class="card">
+    <div class="mark">✓</div>
+    <h1>Payment successful</h1>
+    <p>Thank you. Your payment has been confirmed.</p>
+    <a href="/">Continue shopping</a>
+</main>
+
+<script>
+// Clear Cart
+localStorage.removeItem("nexshop_cart");
+
+// Prevent duplicate Purchase event
+if (!sessionStorage.getItem("purchase_tracked")) {
+
+    fbq('track', 'Purchase', {
+        value: 499,
+        currency: 'INR',
+        content_type: 'product',
+        content_ids: ['ORDER-001'],
+        num_items: 1
+    });
+
+    sessionStorage.setItem("purchase_tracked", "true");
+}
+</script>
+
+</body>
+</html>
